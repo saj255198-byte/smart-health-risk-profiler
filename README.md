@@ -50,26 +50,6 @@ streamlit run app.py
 
 ---
 
-## ☁️ 雲端「不休眠」部署指南（推薦作為作品集）
-
-Streamlit Community Cloud 免費版在無人造訪時會自動休眠。若希望作為專題作品集**常駐不休眠**，專案已內建 [Dockerfile](Dockerfile)，建議部署至以下平台：
-
-### 方案 A：Google Cloud Run
-```bash
-gcloud run deploy smart-health-risk-profiler \
-  --source . \
-  --region asia-east1 \
-  --allow-unauthenticated \
-  --min-instances 1 \
-  --memory 1Gi
-```
-
-### 方案 B：Zeabur / Railway（GitHub 一鍵常駐部署）
-1. 將本專案（含 `Dockerfile` 與訓練好的 `models/` 資料夾）推送至 GitHub（注意：`cdc_diabetes_891.csv` 不要上傳）。
-2. 在 **Zeabur** 或 **Railway** 選擇「Deploy from GitHub Repo」，平台會自動偵測 `Dockerfile` 並建置啟動（不會自動休眠）。
-
----
-
 ## ⚠️ 免責聲明
 
 本系統基於美國疾病管制與預防中心（CDC）BRFSS 253,680 筆公開問卷資料建置，**非台灣本土臨床診斷工具**，僅供健康風險趨勢參考與衛教展示。因台灣衛福部國健署 BMI 切點（過重 ≥ 24、肥胖 ≥ 27）與健保醫療環境皆與美國不同，實際健康評估與診斷請務必以專業醫療人員為準。
