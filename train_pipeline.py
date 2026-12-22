@@ -6,6 +6,7 @@ cached locally), trains HW1 (Balanced Random Forest classifier) and HW3
 and persists all artifacts to `models/` via joblib.
 """
 
+import gc
 import os
 import joblib
 import numpy as np
@@ -32,9 +33,10 @@ from sklearn.tree import DecisionTreeRegressor
 
 from feature_config import FEATURE_COLUMNS, FEATURE_LABELS_ZH, HW3_CLUSTER_FEATURES
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 UCI_CSV_URL = "https://archive.ics.uci.edu/static/public/891/data.csv"
-LOCAL_CACHE_PATH = "cdc_diabetes_891.csv"
-MODELS_DIR = "models"
+LOCAL_CACHE_PATH = os.path.join(BASE_DIR, "cdc_diabetes_891.csv")
+MODELS_DIR = os.path.join(BASE_DIR, "models")
 RANDOM_STATE = 42
 DEFAULT_THRESHOLD = 0.40
 
@@ -415,8 +417,11 @@ def main():
     df = load_dataset()
 
     rf_model, hw1_insights = train_hw1(df)
+    gc.collect()
     hw2_insights = analyze_hw2(df)
+    gc.collect()
     hw3_scaler, hw3_kmeans, cluster_profiles = train_hw3(df)
+    gc.collect()
     bmi_stats = compute_bmi_stats(df)
 
     insights_bundle = {

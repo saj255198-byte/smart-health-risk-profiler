@@ -394,16 +394,28 @@ def load_artifacts():
         "insights_bundle.joblib",
     ]
     missing = [f for f in required_files if not os.path.exists(os.path.join(MODELS_DIR, f))]
-    if missing:
-        return None, missing
 
-    return {
-        "rf_model": joblib.load(os.path.join(MODELS_DIR, "hw1_rf_model.joblib")),
-        "hw3_scaler": joblib.load(os.path.join(MODELS_DIR, "hw3_scaler.joblib")),
-        "hw3_kmeans": joblib.load(os.path.join(MODELS_DIR, "hw3_kmeans.joblib")),
-        "cluster_profiles": joblib.load(os.path.join(MODELS_DIR, "cluster_profiles.joblib")),
-        "insights": joblib.load(os.path.join(MODELS_DIR, "insights_bundle.joblib")),
-    }, []
+    def _load_all():
+        return {
+            "rf_model": joblib.load(os.path.join(MODELS_DIR, "hw1_rf_model.joblib")),
+            "hw3_scaler": joblib.load(os.path.join(MODELS_DIR, "hw3_scaler.joblib")),
+            "hw3_kmeans": joblib.load(os.path.join(MODELS_DIR, "hw3_kmeans.joblib")),
+            "cluster_profiles": joblib.load(os.path.join(MODELS_DIR, "cluster_profiles.joblib")),
+            "insights": joblib.load(os.path.join(MODELS_DIR, "insights_bundle.joblib")),
+        }
+
+    if not missing:
+        try:
+            return _load_all(), []
+        except (TypeError, ValueError, AttributeError, ModuleNotFoundError):
+            # Cross-version sklearn/numpy pickle mismatch (e.g., local Python 3.14 vs Cloud Python 3.12)
+            pass
+
+    # Auto-rebuild models using the current environment's exact library versions
+    import train_pipeline
+
+    train_pipeline.main()
+    return _load_all(), []
 
 
 def _style_plotly(fig: go.Figure, height: int = 360, top: int = 56, bottom: int = 44) -> go.Figure:
