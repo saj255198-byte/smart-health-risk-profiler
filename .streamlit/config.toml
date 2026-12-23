@@ -14,4 +14,4 @@ enableCORS = true
 enableXsrfProtection = true
 
 [client]
-showErrorDetails = "stacktrace"
+showErrorDetails = false
