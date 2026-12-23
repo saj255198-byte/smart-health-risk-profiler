@@ -48,6 +48,24 @@ python3 train_pipeline.py
 streamlit run app.py
 ```
 
+### 4. 執行可執行驗收測試（Acceptance Tests）
+```bash
+python3 tests/test_acceptance.py
+```
+
+---
+
+## 📚 專案規格與成果文件
+
+| 文件類別 | 檔案連結 | 說明 |
+| :--- | :--- | :--- |
+| **產品需求規格書 (PRD)** | [docs/PRD_需求規格書.md](docs/PRD_需求規格書.md) | 痛點分析、功能／非功能需求與可量化驗收標準（AC-01 ~ AC-05） |
+| **技術規格書 (Tech Spec)** | [docs/TECH_SPEC_技術規格書.md](docs/TECH_SPEC_技術規格書.md) | 模組架構、台灣在地化編碼規格、模型實測基準與資安防線 |
+| **系統架構圖 (Mermaid)** | [docs/ARCHITECTURE_系統架構圖.md](docs/ARCHITECTURE_系統架構圖.md) | 離線／線上架構、互動時序圖與特徵推論資料流 |
+| **模型卡與評估報告** | [docs/MODEL_CARD_模型評估報告.md](docs/MODEL_CARD_模型評估報告.md) | 門檻敏感度分析、非監督事後驗證與模型適用邊界 |
+| **一頁式成果簡報** | [presentation_one_pager.html](presentation_one_pager.html) | 16:9 單頁簡報（可用瀏覽器開啟或匯出 PDF） |
+| **可執行驗收測試** | [tests/test_acceptance.py](tests/test_acceptance.py) | 自動化驗證 BMI 切點、特徵契約、風險區辨力與全流程 UI |
+
 ---
 
 ## ⚠️ 免責聲明

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一頁簡報｜Smart Health Risk Profiler 智慧代謝健康初篩助手</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #005450;
+      --teal-dark: #003B38;
+      --sage: #5E8C7F;
+      --sage-light: #EBF3F0;
+      --coral: #C85A3F;
+      --coral-soft: #FDF1EE;
+      --ochre: #C98A2E;
+      --canvas: #FAF8F5;
+      --card: #FFFFFF;
+      --ink: #1C2B29;
+      --muted: #556663;
+      --border: #E5DFD5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', sans-serif;
+      background-color: #EAE5DC;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--canvas);
+      border-radius: 20px;
+      box-shadow: 0 18px 48px rgba(0, 59, 56, 0.14);
+      padding: 28px 36px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #004744 0%, #0A6862 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #BDE3D8;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .header h1 {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .header p {
+      font-size: 14px;
+      color: #E7F4F0;
+      line-height: 1.5;
+    }
+    .header-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Main 2-column grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      margin: 18px 0;
+      flex: 1;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--sage-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Pain point items */
+    .pain-item {
+      background: #FAF8F5;
+      border: 1px solid #ECE6DC;
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+    .pain-item.highlight {
+      border-left-color: var(--coral);
+      background: #FFF9F7;
+    }
+    .pain-head {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pain-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--sage-light);
+      color: var(--teal);
+    }
+    .pain-item.highlight .pain-tag {
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+    .pain-desc {
+      font-size: 12.6px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .pain-desc strong {
+      color: var(--ink);
+    }
+
+    /* Tech blocks */
+    .tech-block {
+      background: #FAF8F5;
+      border: 1px solid #ECE6DC;
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+    .tech-block h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 5px;
+    }
+    .tech-block p, .tech-block li {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .tech-block ul {
+      padding-left: 16px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .tech-chip {
+      background: #FFFFFF;
+      border: 1px solid #D5CEC2;
+      color: var(--teal-dark);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Footer KPI bar */
+    .kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .kpi-num {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .slide {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <div class="eyebrow">SMART HEALTH RISK PROFILER · 專題成果一頁簡報</div>
+        <h1>代謝與慢性病風險初篩暨個人化衛教助手</h1>
+        <p>基於美國 CDC 253,680 筆健康調查資料，打造免抽血、高敏感度、符合台灣標準的流程式健康風險評估系統</p>
+      </div>
+      <div class="header-badges">
+        <span class="pill">監督式分類 × 非監督式分群</span>
+        <span class="pill">已部署上線｜Streamlit Community Cloud</span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="grid">
+      <!-- Left: Pain Points -->
+      <div class="panel">
+        <div class="panel-title">🎯 解決的核心痛點與設計對策</div>
+
+        <div class="pain-item highlight">
+          <div class="pain-head">
+            <span>1. 醫療初篩「準確率陷阱」導致高漏診率</span>
+            <span class="pain-tag">Recall 16.5% → 89.6%</span>
+          </div>
+          <div class="pain-desc">
+            資料中 86.1% 為健康者，傳統模型全猜健康即有 86.6% 準確率卻漏掉逾八成病患。系統改用<strong>類別平衡權重＋0.40 初篩門檻</strong>，寧可多提醒複檢也不漏診。
+          </div>
+        </div>
+
+        <div class="pain-item">
+          <div class="pain-head">
+            <span>2. 海外調查標準無法直接對標台灣民眾</span>
+            <span class="pain-tag">台灣在地化適配</span>
+          </div>
+          <div class="pain-desc">
+            將 BMI 切點轉換為<strong>台灣國健署 24（過重）／27（肥胖）</strong>標準；家庭年收入改採<strong>台美所得分位數（PPP）</strong>換算新台幣級距，而非單純匯率直乘。
+          </div>
+        </div>
+
+        <div class="pain-item">
+          <div class="pain-head">
+            <span>3. 誠實面對資料極限，避免盲信模型</span>
+            <span class="pain-tag">資訊上限 R² ≈ 0.20</span>
+          </div>
+          <div class="pain-desc">
+            實測發現僅靠問卷無法精準反推 BMI（缺少熱量與基因數據），系統不硬猜，而是由前端<strong>身高體重即時精準計算</strong>並標註族群分布位置。
+          </div>
+        </div>
+
+        <div class="pain-item">
+          <div class="pain-head">
+            <span>4. 專業數據難懂、一般使用者填答門檻高</span>
+            <span class="pain-tag">流程式 UX 引導</span>
+          </div>
+          <div class="pain-desc">
+            採用 One Medical 風格四步驟引導問答，將模型輸出轉譯為<strong>白話風險解讀、4 大生活型態族群比較</strong>與貼近台灣外食／運動情境的行動建議。
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Tech Stack & Architecture -->
+      <div class="panel">
+        <div class="panel-title">⚙️ 系統架構與核心技術</div>
+
+        <div class="tech-block">
+          <h3>系統架構：離線訓練與線上推論分離</h3>
+          <ul>
+            <li><strong>離線管線（train_pipeline.py）</strong>：自動快取 25 萬筆資料、訓練模型並預先產出視覺化統計，序列化存至 <code>models/</code>。</li>
+            <li><strong>線上應用（app.py）</strong>：透過 <code>@st.cache_resource</code> 毫秒級載入推論；內建<strong>跨版本自動相容重建機制</strong>，克服雲端與本機套件差異。</li>
+          </ul>
+        </div>
+
+        <div class="tech-block">
+          <h3>機器學習與資料科學方法</h3>
+          <ul>
+            <li><strong>風險初篩（監督式分類）</strong>：<code>Balanced Random Forest</code>（150 trees, max_depth=10），ROC-AUC 達 <strong>0.831</strong>，0.40 門檻下 Recall 達 <strong>89.6%</strong>。</li>
+            <li><strong>生活分群（非監督式學習）</strong>：<code>StandardScaler</code> + <code>K-Means (K=4)</code> + <code>PCA 2D</code> 降維，訓練時絕不偷看標籤，事後驗證 4 群糖尿病比例自然拉開 <strong>2.9% ～ 32.6%</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="tech-block">
+          <h3>技術棧與雲端部署</h3>
+          <div class="chip-row">
+            <span class="tech-chip">Python 3.14</span>
+            <span class="tech-chip">Scikit-learn</span>
+            <span class="tech-chip">Pandas / NumPy</span>
+            <span class="tech-chip">Joblib</span>
+            <span class="tech-chip">Streamlit</span>
+            <span class="tech-chip">Plotly 互動圖表</span>
+            <span class="tech-chip">GitHub + Streamlit Cloud</span>
+            <span class="tech-chip">Docker 容器化</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom KPI Strip -->
+    <div class="kpi-bar">
+      <div class="kpi-card">
+        <div class="kpi-num">253,680 筆</div>
+        <div class="kpi-label">全數據公開調查資料訓練</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">89.6%</div>
+        <div class="kpi-label">0.40 初篩門檻召回率 (Recall)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">2.9% → 32.6%</div>
+        <div class="kpi-label">非監督 4 大生活族群風險區隔</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">100% 獨立運行</div>
+        <div class="kpi-label">零外部 API 依賴、隱私不落地</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
